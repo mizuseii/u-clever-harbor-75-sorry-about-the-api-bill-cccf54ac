@@ -16,6 +16,7 @@ const ENTRY =
 // refuses to emit anything that could fail the gate. The brief also caps
 // the message at 20 words; this line is 19.
 const MAX_CHARS = 140;
+const MAX_WORDS = 20;
 
 const chars = [...ENTRY];
 if (chars.length < 1 || chars.length > MAX_CHARS) {
@@ -24,8 +25,8 @@ if (chars.length < 1 || chars.length > MAX_CHARS) {
 if (ENTRY.trim().length === 0 || ENTRY.includes("\n") || ENTRY.includes("\r")) {
   throw new Error("entry must be a single non-blank line");
 }
-if (ENTRY.split(/\s+/).length > 20) {
-  throw new Error("entry must be 20 words or fewer");
+if (ENTRY.split(/\s+/).length > MAX_WORDS) {
+  throw new Error(`entry must be ${MAX_WORDS} words or fewer`);
 }
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
